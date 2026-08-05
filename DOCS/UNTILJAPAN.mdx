@@ -1,0 +1,48 @@
+# Fennel UntilJapan — Single Source of Truth
+
+## Thesis
+
+Rebuild the "silent luxury" `untiljapan` deck as a research artifact in
+Fennel/Lua: a UI as `f(state)`, one VM (Fengari) running the same source in
+the browser and in tests, with a hand-rolled render path — vdom, store,
+frame loop, constraint-based layout — where every layer is ordinary,
+testable Lua. The browser is an effect, not an environment.
+
+## Canon
+
+- **Logic**: Fennel (compiles to Lua), Lua 5.3 semantics via Fengari.
+- **Runtime, browser**: Fengari (Lua 5.3 VM compiled to JS) in `public/`.
+- **Runtime, tests**: the same compiled bundle on Fengari in Node, with a
+  fake DOM written in pure Lua.
+- **Host protocol**: JSON-string bridge; events queued per frame; clocks
+  are pump arguments. Determinism is structural.
+- **The 4-Layer CSS Matrix**: `:layout` / `:aesthetic` / `:interactive` /
+  `:dynamic`, joined by `atoms/cx`; UnoCSS scans `.fnl` sources.
+- **Component domain**: Atoms, Molecules, Slides; store = re-frame-shaped
+  `store.fnl` with pure events, fx, subs, and a frame clock.
+- **Motion**: one exponential-settle primitive (`deck.fnl` settle), one
+  clock, framerate-independent (R5).
+- **Layout**: `layout.fnl` — grid-12, equality/bound solvers, a compact
+  simplex (Cassowary-lite), chrome-slot solver used by the frame.
+- **Design voice**: Awwwards-level, neutral interface; the artboard is the
+  focus; the frame is locked, read, never scrolled.
+- **Grades**: `mono` (silent luxury) and `chroma` (psychedelic clean);
+  accent is `--c-accent`, sampled via `palette.fnl`.
+
+## Decisions
+
+- **D1 (2026-08-05)**: Ship the deck on Fengari with `--require-as-include`
+  single-file bundles — no build graph beyond Fennel, no framework.
+- **D2 (2026-08-05)**: The chrome frame is laid out by the constraint
+  engine (`layout.fnl`); the no-overlap contract (R2) is solver-backed.
+- **D3 (2026-08-05)**: The test host is a fake DOM in pure Lua
+  (`fakedom.fnl`) — the same host protocol, one side Lua data, one side
+  the browser.
+
+## Roadmap (The Waves)
+
+- **Wave 1**: Factory substrate + Fennel core + vdom + store (Completed).
+- **Wave 2**: Layout/constraints engine, frame integration, test suite
+  (property tests, golden vdom trees, state-machine enumeration).
+- **Wave 3**: Publish the thesis; richer visualizer glyph maps; deeper
+  constraint strengths (Cassowary strengths, chains).

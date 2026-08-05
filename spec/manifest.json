@@ -1,0 +1,111 @@
+{
+  "charter": "spec/requirements.md",
+  "budgets": {
+    "total": 150000,
+    "per-dir": {
+      "src": 100000,
+      "scripts": 4000,
+      "spec": 4000,
+      "public": 6000
+    },
+    "unit": "source-lines"
+  },
+  "numeralLean": {
+    "scope": ["src"],
+    "exemptPatterns": [
+      "^v2",
+      "^x86",
+      "^0\\.98$",
+      "^1\\.618$",
+      "^0x",
+      "UJ-LP-20",
+      "UJ-EP-20",
+      "^MMXX",
+      "^\\[0",
+      "^rgba?\\(",
+      "^translate\\(",
+      "^scale\\(",
+      "^rotate\\(",
+      "^repeating-radial",
+      "^[IVXLCM]+ · [0-9a-f]+ — ",
+      "^url\\('https",
+      "^11px ui-monospace",
+      "^, 0\\.\\d+\\)$",
+      "^202",
+      "^simplex\\(",
+      "^chrome-rects\\("
+    ],
+    "exemptStrings": [
+      "data-node",
+      "--progress",
+      "--drag-x",
+      "100%",
+      "110.00",
+      "0 0 24 24",
+      "px-12 md:px-20",
+      "w-4 h-4 fill-current translate-x-px",
+      "M8 5v14l11-7z",
+      "absolute top-4 bottom-4 right-0 w-[92%] aspect-square rounded-full bg-[#121212] z-0 transition-all duration-700 cubic-bezier(0.16, 1, 0.3, 1) group-hover:translate-x-[45%] group-hover:rotate-180 flex items-center justify-center shadow-xl",
+      "UNTILJAPAN · v2·VI · CXLII LOC",
+      "UJ DISC DECK · v2·VI",
+      "TOKYO ◉ — 35.6812° N · 139.7671° E",
+      "168, 85, 247",
+      "261.63",
+      "329.63",
+      "659.25",
+      "87.31",
+      "220.00",
+      "523.25",
+      "130.81",
+      "196.00",
+      "293.66",
+      "587.33",
+      "0.05",
+      "0.02",
+      "0.03",
+      "0.8",
+      "0.35",
+      "2.5",
+      "0.6",
+      "0.25",
+      "0.1",
+      "0.9",
+      "0.55",
+      "0.45",
+      "0.32",
+      "0.22",
+      "0.15",
+      "0.18",
+      "0.07",
+      "0.5"
+    ]
+  },
+  "fullBleedLayers": {
+    "max": 7,
+    "declared": ["backdrop", "gradient", "duotone", "noise", "grid", "texture", "tracking"]
+  },
+  "grade": {
+    "mono": "accent == neutral fg; rendered purely monochrome",
+    "chroma": "accent #a855f7 dark / #7c3aed light; the psychedelic clean grade"
+  },
+  "rail": {
+    "closedBranch": "fixed right-0",
+    "openBranch": "shrink-0",
+    "file": "src/untiljapan/molecules.fnl"
+  },
+  "showDontTell": {
+    "bannedWords": [
+      "compiler",
+      "compile",
+      "compilation",
+      "compiling",
+      "llvm",
+      "assembly",
+      "ethnography",
+      "smtp",
+      "bytecode",
+      "status"
+    ],
+    "exemptStrings": ["ORIGIN: TOKYO EDGE — 東京都 ◉"]
+  }
+}

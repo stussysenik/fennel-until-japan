@@ -1,0 +1,375 @@
+{
+  "runs": [
+    {
+      "at": "2026-08-05T03:08:48.406Z",
+      "total": 1366,
+      "delta": 1366,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "1366 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": false,
+          "metric": "MISSING rail file: src/untiljapan/molecules.fnl"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": false,
+          "metric": "no summary found"
+        },
+        {
+          "id": "R6",
+          "pass": false,
+          "metric": "no summary found"
+        }
+      ],
+      "resume": "Fix failing requirements: R4, R5, R6"
+    },
+    {
+      "at": "2026-08-05T03:09:09.168Z",
+      "total": 1366,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "1366 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": false,
+          "metric": "MISSING rail file: src/untiljapan/molecules.fnl"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "74 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "74 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R4"
+    },
+    {
+      "at": "2026-08-05T03:19:17.777Z",
+      "total": 2083,
+      "delta": 717,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2083 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": false,
+          "metric": "src/untiljapan/molecules.fnl: background:repeating-radial-gradient(circle, #242424, #242424 1px, #101010 2px, #101010 4px)"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R3"
+    },
+    {
+      "at": "2026-08-05T03:19:57.180Z",
+      "total": 2083,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2083 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T12:28:59.815Z",
+      "total": 2287,
+      "delta": 204,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2287 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T12:42:20.063Z",
+      "total": 2621,
+      "delta": 334,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2621 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "95 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T12:47:22.914Z",
+      "total": 2651,
+      "delta": 30,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2651 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    }
+  ]
+}

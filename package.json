@@ -1,0 +1,43 @@
+{
+  "name": "fennel-until-japan",
+  "version": "1.0.0",
+  "description": "untiljapan, re-made as a Fennel/Lua deck: one VM, two hosts, deterministic pixels.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node scripts/audit.mjs",
+    "test:unit": "node scripts/test.mjs",
+    "build": "unocss \"src/**/*.{fnl,lua}\" \"public/*.{html,css}\" -o public/uno.css && node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "dev:css": "unocss --watch \"src/**/*.{fnl,lua}\" \"public/*.{html,css}\" -o public/uno.css",
+    "lint": "eslint scripts public",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "fennel",
+    "lua",
+    "fengari",
+    "ui",
+    "layout",
+    "constraints"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@unocss/cli": "^66.7.5",
+    "eslint": "^8.57.0",
+    "fengari": "^0.1.4",
+    "husky": "^9.1.4",
+    "lint-staged": "^15.2.8",
+    "prettier": "^3.3.3",
+    "unocss": "^66.7.5"
+  },
+  "lint-staged": {
+    "*.mjs": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,html,css}": [
+      "prettier --write"
+    ]
+  }
+}
