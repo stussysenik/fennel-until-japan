@@ -58,7 +58,10 @@
   st)
 
 (fn dispatch-later! [st ms ev]
-  (table.insert st.later {:at (+ st.clock ms) :ev ev})
+  ;; the clock is seconds — pump(t) brings performance.now()/1000 —
+  ;; while events speak milliseconds; the seam converts, so a 750ms
+  ;; window is a 750ms window in the browser, not 750 seconds
+  (table.insert st.later {:at (+ st.clock (/ ms 1000)) :ev ev})
   st)
 
 ;; ── effects machinery ───────────────────────────────────────────

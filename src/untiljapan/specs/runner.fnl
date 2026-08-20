@@ -22,6 +22,12 @@
 (local texture (require :untiljapan.texture))
 (local cursor (require :untiljapan.cursor))
 (local palette (require :untiljapan.palette))
+(local util (require :untiljapan.util))
+(local fold (require :untiljapan.fold))
+(local events (require :untiljapan.events))
+(local subs (require :untiljapan.subs))
+(local core (require :untiljapan.core))
+(local pump (require :untiljapan.pump))
 
 (local tests [])
 (fn deftest [name f]
@@ -136,6 +142,10 @@
             (mini.approx=? (* 5 7.2) m.w 1e-9 :mono-width))))
 
 ;; ── R6 — the store: one clock, deterministic dispatch-later ──────
+;; dispatch-later speaks milliseconds; the clock is seconds
+;; (pump t = performance.now()/1000). The seam converts, so a 1000ms
+;; event fires at clock 1.0 — "at t=0.999 nothing, at t=1.001 it
+;; fired", asserted in wall-clock terms.
 (deftest :store-dispatch-later
         (fn []
           (let [st (-> (store.create-store)
@@ -146,11 +156,11 @@
                        (store.dispatch! :later))]
             (store.process! st)
             (mini.is-true (not st.db.boom?) :not-yet)
-            (store.advance! st 999)
+            (store.advance! st 0.999)
             (mini.is-true (not st.db.boom?) :still-not-yet)
-            (store.advance! st 1)
-            (mini.is-true st.db.boom? :fired-at-1000)
-            (mini.approx=? 1000 st.clock 1e-9 :clock-advanced-only-by-advance!))))
+            (store.advance! st 0.001)
+            (mini.is-true st.db.boom? :fired-at-one-second)
+            (mini.approx=? 1.0 st.clock 1e-9 :clock-advanced-only-by-advance!))))
 
 (deftest :store-zero-ms-drains-same-pass
         (fn []
@@ -173,6 +183,157 @@
               (mini.is-true (not ok?) :guard-tripped)
               (mini.is-true (not= nil (string.find (tostring err) "loop guard"))
                             :fails-loudly)))))
+
+;; ── R5 · R6 — the fold: arrival choreography, pure ───────────────
+;; The missing layer: from commit to rest, the departing spread
+;; folds away over a crease and the arriving spread unfolds from it.
+;; Pure function of (transition, clock) — same clock, same frame,
+;; forever. Windows come from deck.transition-windows, the one
+;; source the events and the fold share.
+
+(deftest :fold-at-rest
+        (fn []
+          (mini.is= 0 (length (fold.poses {:status :idle} 5.0))
+                    :no-poses-at-rest)
+          (mini.is= nil (fold.pose-for {:status :idle} :hero 5.0)
+                    :no-pose-for-slides)
+          (mini.is= nil (fold.pose-for {:status :switching :from :hero
+                                        :to :music :dir 1 :started-at nil}
+                                       5.0)
+                    :unstamped-navigation-folds-nothing)))
+
+(deftest :fold-switching-out
+        (fn []
+          (let [tr {:status :switching :from :hero :to :music :dir 1
+                    :started-at 10.0}
+                t0 (fold.pose-for tr :hero 10.0)
+                mid (fold.pose-for tr :hero 10.3)
+                fin (fold.pose-for tr :hero 10.75)]
+            (mini.is-true t0 :pose-begins-immediately)
+            (mini.approx=? 0.0 t0.angle 1e-9 :starts-flat)
+            (mini.approx=? 1.0 t0.opacity 1e-9 :fully-visible)
+            (mini.approx=? (* -1.0 fold.fold-angle
+                              (fold.t-of 0.3 fold.lam-out))
+                           mid.angle 1e-9 :settle-angle)
+            (mini.is-true (< mid.angle t0.angle) :angle-decreases)
+            (mini.is-true (< mid.opacity t0.opacity) :opacity-decreases)
+            (mini.approx=? (* -1.0 fold.fold-angle
+                              (fold.t-of 0.75 fold.lam-out))
+                           fin.angle 1e-6 :converges-at-window)
+            (mini.is-true (< (math.abs fin.angle) 84.5) :bounded)
+            (mini.is-true (< fin.opacity 0.08) :near-invisible)
+            (mini.is-true (not= nil (string.find t0.style "right center"))
+                          :forward-crease-is-right)
+            (mini.is-true (not= nil (string.find t0.style "rotateY"))
+                          :style-carries-the-fold))))
+
+(deftest :fold-waiting-page
+        (fn []
+          (let [tr {:status :switching :from :hero :to :music :dir 1
+                    :started-at 10.0}
+                wait (fold.pose-for tr :music 10.0)
+                gone (fold.pose-for tr :visualizer 10.0)]
+            (mini.is-true wait :next-page-waits-at-the-crease)
+            (mini.approx=? fold.fold-angle wait.angle 1e-9 :edge-on)
+            (mini.approx=? fold.peek-opacity wait.opacity 1e-9 :barely-there)
+            (mini.is= nil gone :uninvolved-slides-are-untouched))))
+
+(deftest :fold-resolving-in
+        (fn []
+          (let [tr {:status :resolving :from :hero :to :music :dir 1
+                    :started-at 10.0}
+                t0 (fold.pose-for tr :music 10.751)
+                fin (fold.pose-for tr :music 11.201)
+                left (fold.pose-for tr :hero 10.751)]
+            (mini.is-true t0 :unfold-begins-at-resolve)
+            (mini.approx=? (* fold.fold-angle (- 1.0 (fold.t-of 0.001 fold.lam-in)))
+                           t0.angle 1e-6 :still-nearly-folded)
+            (mini.approx=? (fold.t-of 0.001 fold.lam-in) t0.opacity 1e-6
+                           :opacity-tracks-progress)
+            (mini.approx=? (* fold.fold-angle (- 1.0 (fold.t-of 0.451 fold.lam-in)))
+                           fin.angle 1e-6 :converges-at-window)
+            (mini.is-true (< fin.angle 2.0) :lies-flat)
+            (mini.is-true (> fin.opacity 0.98) :fully-arrived)
+            (mini.is= nil left :departed-slide-sits-out))))
+
+(deftest :fold-direction-mirrors
+        (fn []
+          (let [fwd (fold.pose-for {:status :switching :from :music
+                                    :to :hero :dir -1 :started-at 5.0}
+                                   :music 5.75)
+                bwd-angle (* fold.fold-angle (fold.t-of 0.75 fold.lam-out))]
+            (mini.is-true fwd :backward-fold-poses)
+            (mini.approx=? bwd-angle fwd.angle 1e-6 :mirrored-angle)
+            (mini.is-true (not= nil (string.find fwd.style "left center"))
+                          :backward-crease-is-left))))
+
+(deftest :fold-monotone-and-bounded
+        (fn []
+          (let [tr {:status :switching :from :hero :to :music :dir 1
+                    :started-at 0.0}]
+            (var prev 0.0)
+            (for [i 1 60]
+              (let [p (fold.pose-for tr :hero (/ i 80.0))]
+                (mini.is-true (>= prev p.angle) :never-reverses)
+                (mini.is-true (>= 0.0 p.angle) :never-overshoots-angle)
+                (mini.is-true (>= 1.0 p.opacity) :never-overshoots-opacity)
+                (set prev p.angle))))))
+
+(deftest :fold-windows-match-machine
+        (fn []
+          (mini.approx=? 0.750 deck.transition-windows.out 1e-9 :out-window)
+          (mini.approx=? 0.450 deck.transition-windows.in 1e-9 :in-window)
+          (let [slides [{:id :hero} {:id :music} {:id :newsletter} {:id :visualizer}]]
+            (mini.is= 1 (deck.fold-dir slides :hero :music) :forward)
+            (mini.is= 1 (deck.fold-dir slides :hero :visualizer) :skip-forward)
+            (mini.is= -1 (deck.fold-dir slides :visualizer :hero) :backward)
+            (mini.is= -1 (deck.fold-dir slides :music :hero) :back-one)
+            (mini.is= 1 (deck.fold-dir slides :void :music) :unknown-resolves-first))))
+
+;; ── R6 — the real machine, exact frames ──────────────────────────
+;; The registries the browser uses, driven by the same store, with
+;; the fake host installed: a wheel event at t=0 commits a fold, the
+;; clock carries it through both windows, and every frame's pose is
+;; asserted — "at t=0.749 nothing more, at t=0.751 the machine
+;; resolves", in wall-clock terms (THESIS §2.3).
+
+(deftest :machine-transition-timeline
+        (fn []
+          (let [fake (fakedom.create)]
+            (fakedom.install! fake)
+            (let [st (-> (store.create-store)
+                         (events.reg-fx!)
+                         (events.reg-events!)
+                         (subs.reg-subs!))]
+              (store.dispatch! st :initialize-db)
+              (store.process! st)
+              (mini.is= :hero st.db.active-slide :boots-on-hero)
+              (store.dispatch! st [:carousel/go-to {:id :music :at 0.0}])
+              (store.process! st)
+              (mini.is= :switching (util.get-in st.db [:transition :status])
+                        :enters-switching)
+              (let [p (fold.pose-for (store.sub! st :transition) :hero st.clock)]
+                (mini.is-true p :fold-starts-immediately)
+                (mini.approx=? 0.0 p.angle 1e-9 :starts-flat))
+              (store.advance! st 0.374)
+              (let [p (fold.pose-for (store.sub! st :transition) :hero st.clock)]
+                (mini.is-true (< p.angle -60.0) :fold-advances)
+                (mini.is-true (< p.opacity 0.5) :dimming))
+              (store.advance! st 0.377)
+              (mini.is= :music st.db.active-slide :resolves-at-751ms)
+              (mini.is= :resolving (util.get-in st.db [:transition :status])
+                        :enters-resolving)
+              (let [p (fold.pose-for (store.sub! st :transition) :music st.clock)]
+                (mini.is-true p :unfold-begins)
+                (mini.is-true (< p.angle 84.0) :leaves-the-crease))
+              (store.advance! st 0.451)
+              (mini.is= :idle (util.get-in st.db [:transition :status])
+                        :finishes-at-1201ms)
+              (mini.is= 0 (length (fold.poses (store.sub! st :transition)
+                                              st.clock))
+                        :no-poses-at-rest)
+              (mini.is-true (> (fakedom.log-count fake :audio-switch) 0)
+                            :switch-sound-requested)))))
 
 ;; ── bridge — json · host · fakedom ───────────────────────────────
 (deftest :json-roundtrip
@@ -310,6 +471,151 @@
             (mini.is= "168, 85, 247" (palette.accent-rgb) :from-host)
             (palette.invalidate!)
             (mini.is= "168, 85, 247" (palette.accent-rgb) :re-read))))
+
+;; ── the whole deck, projected ────────────────────────────────────
+(deftest :app-golden-projection
+        (fn []
+          (let [st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)
+                html (vdom.to-string (core.app st))]
+            (mini.is-true (string.find html "data-slide=\"hero\"" 1 true) :active-slide-renders)
+            (mini.is-true (string.find html "untiljapan") :masthead-copy)
+            (mini.is-true (string.find html "distribution: INTERSCOPE · UMG ◉") :distribution-copy)
+            (mini.is-true (string.find html "I / LP") :nav-link-one)
+            (mini.is-true (string.find html "UJ-LP-HERO" 1 true) :console-tag)
+            (mini.is-true (string.find html "REC") :rec-indicator)
+            (mini.is-true (string.find html "RMX") :remix-button)
+            (mini.is-true (string.find html "▶") :play-button-idle)
+            (mini.is-true (string.find html "Review") :rail-tab)
+            (mini.is-true (string.find html "fixed right-0" 1 true) :rail-closed-slot)
+            (mini.is-true (string.find html "data-node" 1 true) :cursor-layer)
+            (mini.is-true (not (string.find html "The Void")) :only-active-slide-renders)
+            (mini.is-true (not (string.find html "I / UJ-CATALOG" 1 true)) :catalog-hidden))))
+
+(deftest :app-navigates-and-mutates
+        (fn []
+          (let [st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)
+                _ (store.dispatch! st [:carousel/next])
+                _ (store.process! st)
+                _ (store.advance! st 0.75)
+                _ (store.process! st)
+                _ (store.advance! st 0.45)
+                _ (store.process! st)
+                html (vdom.to-string (core.app st))]
+            (mini.is-true (string.find html "data-slide=\"music\"" 1 true) :navigated-to-catalog)
+            (mini.is-true (string.find html "I / UJ-CATALOG" 1 true) :catalog-heading)
+            (mini.is-true (string.find html "dogfood") :featured-album)
+            (mini.is-true (string.find html "Listen ↗") :album-cta)
+            (mini.is-true (string.find html "II / IV" 1 true) :counter-advanced)
+            (mini.is-true (not (string.find html "untiljapan")) :masthead-gone))
+          (let [st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)
+                _ (store.dispatch! st [:theme/toggle])
+                _ (store.process! st)
+                html (vdom.to-string (core.app st))]
+            (mini.is-true (string.find html ">Dark<" 1 true) :theme-toggle-visible)
+            (mini.is-true (not (string.find html ">Light<" 1 true)) :light-inactive))))
+
+(deftest :newsletter-flow-projects
+        (fn []
+          (let [st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)
+                _ (store.dispatch! st [:carousel/next])
+                _ (store.process! st)
+                _ (store.advance! st 0.75)
+                _ (store.process! st)
+                _ (store.advance! st 0.45)
+                _ (store.process! st)
+                _ (store.dispatch! st [:carousel/next])
+                _ (store.process! st)
+                _ (store.advance! st 0.75)
+                _ (store.process! st)
+                _ (store.advance! st 0.45)
+                _ (store.process! st)
+                _ (store.dispatch! st [:newsletter/email-changed "a@b.c"])
+                _ (store.process! st)
+                _ (store.dispatch! st [:newsletter/submit])
+                _ (store.process! st)
+                _ (store.advance! st 1.0)
+                _ (store.process! st)
+                html (vdom.to-string (core.app st))]
+            (mini.is-true (string.find html "data-slide=\"newsletter\"" 1 true) :transmission-slide)
+            (mini.is-true (string.find html "ようこそ // CONNECTED") :connected-copy)
+            (mini.is-true (string.find html "AGAIN") :again-button)
+            (mini.is-true (not (string.find html "ENTER")) :form-replaced))))
+
+(deftest :pump-translates-host-events
+        (fn []
+          (let [fake (fakedom.create)
+                _ (fakedom.install! fake)
+                st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)]
+            (pump.frame st 0.016 [["key" "ArrowRight"]])
+            (store.advance! st 0.75)
+            (store.process! st)
+            (store.advance! st 0.45)
+            (store.process! st)
+            (let [html (vdom.to-string (core.app st))]
+              (mini.is-true (string.find html "data-slide=\"music\"" 1 true) :arrow-key-advances))
+            (mini.is-true (> (fakedom.log-count fake :cursor) 0) :cursor-trail-asked)
+            (mini.is-true (> (fakedom.log-count fake :apply-ops) 0) :diff-applied))))
+
+(deftest :pump-routes-ui-events
+        (fn []
+          (let [fake (fakedom.create)
+                _ (fakedom.install! fake)
+                st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)]
+            (pump.frame st 0.016 [["ui" ["newsletter/email-changed" "a@b.c"]]])
+            (pump.frame st 0.016 [["ui" ["newsletter/submit"]]])
+            (store.advance! st 1.0)
+            (store.process! st)
+            (let [nl (store.sub! st :newsletter)]
+              (mini.is= "a@b.c" nl.email :ui-change-reaches-store)
+              (mini.is= :success nl.status :ui-submit-reaches-store)))))
+
+(deftest :pump-draws-the-void
+        (fn []
+          (let [fake (fakedom.create)
+                _ (fakedom.install! fake)
+                st (store.create-store)
+                _ (events.reg-fx! st)
+                _ (events.reg-events! st)
+                _ (subs.reg-subs! st)
+                _ (store.dispatch! st [:initialize-db])
+                _ (store.process! st)
+                _ (store.dispatch! st [:set-active-slide :visualizer])
+                _ (store.process! st)
+                _ (pump.frame st 0.016 [["wheel" 1]])
+                frame (. (fakedom.last-args fake :canvas-visualizer) 1)]
+            (mini.is-true (not= nil frame) :void-painted)
+            (mini.is-true (> (length frame.rows) 3) :void-rows)
+            (mini.is-true (not= nil frame.cells) :void-cells))))
 
 (mini.run-suite tests)
 (mini.summary)

@@ -13,6 +13,7 @@
 ;; tests assert the shapes; the host blits the buffer.
 
 (local host (require :untiljapan.host))
+(local vdom (require :untiljapan.vdom))
 
 (local w 256)
 (local h 144)
@@ -56,4 +57,9 @@
 (fn paint! [seed]
   (host.host-call :canvas-texture (frame-pixels seed)))
 
-{: w : h : lcg-next : vignette : frame-pixels : paint!}
+(fn texture-layer []
+  (vdom.h :canvas {:attrs {:data-canvas "texture"
+                           :class "absolute inset-0 w-full h-full pointer-events-none z-0 opacity-30 bg-transparent"}}
+          []))
+
+{: w : h : lcg-next : vignette : frame-pixels : paint! : texture-layer}

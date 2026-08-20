@@ -56,35 +56,48 @@
       (store.reg-event! :set-active-slide
                         (fn [db id] (util.assoc db :active-slide id)))
       (store.reg-event! :carousel/go-to
-                        (fn [db id]
-                          (let [status (util.get-in db [:transition :status])]
+                        (fn [db arg]
+                          ;; arg: {:id slide :at clock} from the
+                          ;; dispatcher, or a bare id where the clock
+                          ;; is unknown — the fold then sits out and
+                          ;; the class flip carries the arrival
+                          (let [id (if (= (type arg) :table) arg.id arg)
+                                at (if (= (type arg) :table) arg.at nil)
+                                status (util.get-in db [:transition :status])]
                             (if (deck.can-navigate? db.active-slide status id)
                                 {:db (-> db
                                          (util.assoc-in [:transition :status] :switching)
                                          (util.assoc-in [:transition :from] db.active-slide)
-                                         (util.assoc-in [:transition :to] id))
+                                         (util.assoc-in [:transition :to] id)
+                                         (util.assoc-in [:transition :dir]
+                                                        (deck.fold-dir db.slides db.active-slide id))
+                                         (util.assoc-in [:transition :started-at] at))
                                  :fx [[:audio/play-switch-sound nil]]
-                                 :dispatch-later [{:ms 750 :dispatch [:carousel/resolve-navigation id]}]}
+                                 :dispatch-later [{:ms (* 1000 deck.transition-windows.out)
+                                                   :dispatch [:carousel/resolve-navigation id]}]}
                                 {}))))
       (store.reg-event! :carousel/resolve-navigation
                         (fn [db id]
                           {:db (-> db
                                    (util.assoc :active-slide id)
                                    (util.assoc-in [:transition :status] :resolving))
-                           :dispatch-later [{:ms 450 :dispatch [:carousel/finish-navigation]}]}))
+                           :dispatch-later [{:ms (* 1000 deck.transition-windows.in)
+                                             :dispatch [:carousel/finish-navigation]}]}))
       (store.reg-event! :carousel/finish-navigation
                         (fn [db _]
                           (util.assoc-in db [:transition :status] :idle)))
       (store.reg-event! :carousel/next
-                        (fn [db _]
+                        (fn [db arg]
                           (let [idx (deck.neighbor-index db.slides db.active-slide 1)
-                                id (. (. db.slides (+ idx 1)) :id)]
-                            {:dispatch [:carousel/go-to id]})))
+                                id (. (. db.slides (+ idx 1)) :id)
+                                at (and (= (type arg) :table) arg.at)]
+                            {:dispatch [:carousel/go-to {:id id :at at}]})))
       (store.reg-event! :carousel/prev
-                        (fn [db _]
+                        (fn [db arg]
                           (let [idx (deck.neighbor-index db.slides db.active-slide -1)
-                                id (. (. db.slides (+ idx 1)) :id)]
-                            {:dispatch [:carousel/go-to id]})))
+                                id (. (. db.slides (+ idx 1)) :id)
+                                at (and (= (type arg) :table) arg.at)]
+                            {:dispatch [:carousel/go-to {:id id :at at}]})))
       (store.reg-event! :newsletter/email-changed
                         (fn [db email]
                           (util.assoc-in db [:newsletter :email] email)))

@@ -150,7 +150,8 @@
   (let [playing? (store.sub! st :audio-playing?)]
     (vdom.h :section {:attrs {:data-slide "visualizer"
                               :class (atoms.cx slide-layers.layout slide-layers.aesthetic slide-layers.interactive "crt-effect crt-flicker")}}
-            [(vdom.h :canvas {:attrs {:class "absolute inset-0 w-full h-full block"}} [])
+             [(vdom.h :canvas {:attrs {:data-canvas "void"
+                                       :class "absolute inset-0 w-full h-full block"}} [])
              (vdom.h :div {:attrs {:class "absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-center opacity-0 transition-opacity duration-[2000ms] ease-out [.slide-in-view_&]:opacity-100 delay-500"}}
                      [(vdom.h :p {:attrs {:class (atoms.cx "font-serif text-4xl md:text-6xl text-content/95 tracking-widest text-center px-6 transition-all duration-700"
                                                            (if playing? "opacity-20 scale-95" "opacity-100 scale-100 animate-pulse-soft"))}}

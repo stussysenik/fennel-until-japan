@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path'
 import { spawnSync } from 'node:child_process'
 
 const ROOT = process.cwd()
-const ENTRY = 'src/untiljapan/core.fnl'
+const ENTRY = 'src/untiljapan/main.fnl'
 const OUT = 'public/js/compiled/main.lua'
 
 const res = spawnSync(

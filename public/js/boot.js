@@ -1,8 +1,7 @@
 // ── boot.js — the browser half of the host protocol ──────────────
 // One VM, two hosts: the compiled Lua bundle (js/compiled/main.lua)
 // runs on Fengari; this file is the JS host it talks to. Everything
-// crosses the seam as JSON strings through __host_call / __host_pump,
-// except the grain buffer, which is a raw byte string (__host_texture).
+// crosses the seam as JSON strings through __host_call / __host_pump.
 // The browser is an effect, not an environment.
 (function () {
   'use strict'
@@ -47,7 +46,9 @@
   }
 
   function resolvePath(path) {
-    let el = app
+    // the vdom root is mounted as a child of #app, so op paths are
+    // relative to that root — not to #app itself
+    let el = app.childNodes[0] && app.childNodes[0].nodeType === 1 ? app.childNodes[0] : app
     for (const i of path) {
       if (!el || el.nodeType !== 1) return null
       el = el.childNodes[i - 1]
@@ -204,7 +205,7 @@
   const grain = { canvas: null, ctx: null }
   function ensureGrain() {
     if (grain.ctx) return
-    grain.canvas = document.querySelector('[data-canvas="grain"]')
+    grain.canvas = document.querySelector('[data-canvas="texture"]')
     if (!grain.canvas) return
     grain.canvas.width = 256
     grain.canvas.height = 144
@@ -212,15 +213,13 @@
     grain.ctx = grain.canvas.getContext('2d')
   }
 
-  function blitTexture(bytes) {
+  // the texture crosses as a flat rgba array (frame-pixels over JSON);
+  // blit it once — the grain is deterministic, so one paint is enough
+  function blitTexture(px) {
     ensureGrain()
     if (!grain.ctx) return
-    const img = new ImageData(
-      new Uint8ClampedArray(bytes.buffer, bytes.byteOffset, bytes.byteLength),
-      256,
-      144
-    )
-    grain.ctx.putImageData(img, 0, 0)
+    if (!Array.isArray(px) || px.length !== 256 * 144 * 4) return
+    grain.ctx.putImageData(new ImageData(new Uint8ClampedArray(px), 256, 144), 0, 0)
   }
 
   const CHAR_W = 7.2 // mirrors layout.fnl mono-font metrics
@@ -358,7 +357,7 @@
       return ops.length
     },
     'canvas-texture': (px) => {
-      // legacy JSON path (unused by the deck; kept for the fake host shape)
+      blitTexture(px)
       return null
     },
     'canvas-visualizer': (f) => paintVisualizer(f),
@@ -402,12 +401,6 @@
     return 1
   }
 
-  function hostTextureImpl(state) {
-    const bytes = L.lua_tolstring(state, 1)
-    if (bytes && bytes.byteLength === 256 * 144 * 4) blitTexture(bytes)
-    return 0
-  }
-
   // ── boot ───────────────────────────────────────────────────────
   async function boot() {
     const res = await fetch('/js/compiled/main.lua')
@@ -420,8 +413,6 @@
     L.lua_setglobal(state, to_luastring('__host_call'))
     L.lua_pushcfunction(state, hostPumpImpl)
     L.lua_setglobal(state, to_luastring('__host_pump'))
-    L.lua_pushcfunction(state, hostTextureImpl)
-    L.lua_setglobal(state, to_luastring('__host_texture'))
 
     if (lauxlib.luaL_loadstring(state, to_luastring(luaSrc)) !== 0) {
       throw new Error('lua load: ' + to_jsstring(L.lua_tolstring(state, -1)))

@@ -370,6 +370,695 @@
         }
       ],
       "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T13:13:37.162Z",
+      "total": 2654,
+      "delta": 3,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2654 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T13:13:45.341Z",
+      "total": 2654,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2654 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "101 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T14:01:47.988Z",
+      "total": 2950,
+      "delta": 296,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2950 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": false,
+          "metric": "no summary found"
+        },
+        {
+          "id": "R6",
+          "pass": false,
+          "metric": "no summary found"
+        }
+      ],
+      "resume": "Fix failing requirements: R5, R6"
+    },
+    {
+      "at": "2026-08-05T14:02:19.396Z",
+      "total": 2950,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2950 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": false,
+          "metric": "321 assertions, 61 failures, 1 errors."
+        },
+        {
+          "id": "R6",
+          "pass": false,
+          "metric": "321 assertions, 61 failures, 1 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R5, R6"
+    },
+    {
+      "at": "2026-08-05T14:02:54.068Z",
+      "total": 2951,
+      "delta": 1,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2951 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": false,
+          "metric": "321 assertions, 0 failures, 1 errors."
+        },
+        {
+          "id": "R6",
+          "pass": false,
+          "metric": "321 assertions, 0 failures, 1 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R5, R6"
+    },
+    {
+      "at": "2026-08-05T14:03:14.344Z",
+      "total": 2951,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2951 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-05T14:36:27.582Z",
+      "total": 2951,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2951 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-06T00:04:14.820Z",
+      "total": 2841,
+      "delta": -110,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2841 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": false,
+          "metric": "src/untiljapan/core.fnl: width:var(--compile-progress)"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R10"
+    },
+    {
+      "at": "2026-08-06T00:04:27.235Z",
+      "total": 2841,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2841 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": false,
+          "metric": "src/untiljapan/core.fnl: width:var(--compile-progress)"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "Fix failing requirements: R10"
+    },
+    {
+      "at": "2026-08-06T00:05:31.203Z",
+      "total": 2840,
+      "delta": -1,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2840 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "329 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-06T00:13:57.299Z",
+      "total": 2931,
+      "delta": 91,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "2931 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "354 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "354 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-06T00:21:33.571Z",
+      "total": 3090,
+      "delta": 159,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "3090 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "361 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "361 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-06T00:22:35.176Z",
+      "total": 3108,
+      "delta": 18,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "3108 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "362 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "362 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
     }
   ]
 }

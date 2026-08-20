@@ -26,6 +26,22 @@
   (and (not= id current)
        (= transition-status :idle)))
 
+;; ── the fold windows ─────────────────────────────────────────────
+;; The machine's two windows, in seconds: the departing spread's
+;; fold-out and the arriving spread's fold-in. One source of truth
+;; for the events that schedule them and the fold that choreographs
+;; them (R5).
+(local transition-windows {:out 0.750 :in 0.450})
+
+(fn fold-dir [slides from to]
+  ;; the sign of the fold: forward when the target follows the
+  ;; active slide, backward otherwise; an unknown slide resolves to
+  ;; the first neighbor, exactly as neighbor-index does, so a
+  ;; navigation never produces a directionless turn
+  (let [fi (or (index-of-id slides from) 0)
+        ti (or (index-of-id slides to) 0)]
+    (if (> ti fi) 1 -1)))
+
 ;; ── chrome slot contract ────────────────────────────────────────
 ;; The deck's fixed furniture as named 1-based column ranges on the
 ;; 12-column grid. Slots on the same row must not intersect; the
@@ -55,4 +71,5 @@
 
 {: settle : neighbor-index : can-navigate?
  : slot-overlap? : chrome-collisions : valid-chrome?
- : console-tags : clamp-volume : index-of-id}
+ : console-tags : clamp-volume : index-of-id
+ : transition-windows : fold-dir}

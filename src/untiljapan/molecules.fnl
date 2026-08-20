@@ -30,7 +30,7 @@
                   (vdom.h :a {:attrs {:data-cursor "link"
                                       :class (atoms.cx "relative text-[10px] font-sans tracking-[0.3em] uppercase font-light cursor-pointer transition-colors duration-300 hover:text-brand")
                                       :href "#"}
-                              :on {:click [:carousel/go-to link.id]}}
+                              :on {:click [:carousel/go-to {:id link.id :at (. st :clock)}]}}
                           [link.label
                            (vdom.h :span {:attrs {:class (atoms.cx "absolute -bottom-2 left-0 h-px bg-brand transition-all duration-500"
                                                                   (if (= link.id active) "w-full opacity-100" "w-0 opacity-0"))}}
@@ -44,7 +44,7 @@
     (vdom.h :nav {:attrs {:class (atoms.cx nav-layers.layout nav-layers.aesthetic nav-layers.interactive)}}
             [(vdom.h :div {:attrs {:data-cursor "link"
                                    :class "text-xl cursor-pointer hover:text-brand transition-colors duration-300"}
-                           :on {:click [:carousel/go-to :hero]}}
+                           :on {:click [:carousel/go-to {:id :hero :at (. st :clock)}]}}
                      ["UntilJapan"])
              (let [children (let [out []]
                               (each [_ link (ipairs nav-links)]
