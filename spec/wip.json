@@ -1112,6 +1112,59 @@
         }
       ],
       "resume": "None — deck meets charter; next: runtime committee sweep."
+    },
+    {
+      "at": "2026-08-20T13:51:46.533Z",
+      "total": 3108,
+      "delta": 0,
+      "verdicts": [
+        {
+          "id": "R7",
+          "pass": true,
+          "metric": "3108 ≤ 150000"
+        },
+        {
+          "id": "R3",
+          "pass": true,
+          "metric": "0 violations"
+        },
+        {
+          "id": "R4",
+          "pass": true,
+          "metric": "closed=fixed right-0; open=shrink-0"
+        },
+        {
+          "id": "R1",
+          "pass": true,
+          "metric": "no scroll machinery in src"
+        },
+        {
+          "id": "R9",
+          "pass": true,
+          "metric": "accent sampled only from --c-accent"
+        },
+        {
+          "id": "R10",
+          "pass": true,
+          "metric": "0 violations — the deck shows, never tells"
+        },
+        {
+          "id": "R2",
+          "pass": true,
+          "metric": "sweep: 5 feasible, 4 infeasible, 0 failures"
+        },
+        {
+          "id": "R5",
+          "pass": true,
+          "metric": "362 assertions, 0 failures, 0 errors."
+        },
+        {
+          "id": "R6",
+          "pass": true,
+          "metric": "362 assertions, 0 failures, 0 errors."
+        }
+      ],
+      "resume": "None — deck meets charter; next: runtime committee sweep."
     }
   ]
 }
